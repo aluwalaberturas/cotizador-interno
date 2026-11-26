@@ -1162,23 +1162,28 @@ function doPrint(){
 
   const rows=cart.map(c=>{
     if(c.custom){
+      const pu=c.precioUnit;
+      const puDto=Math.round(pu*(100-descPct)/100);
       return`<tr>
         <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0">${c.label}</td>
         <td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:center">${c.color||'—'}</td>
         <td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:center">${c.qty}</td>
-        <td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:right">${peso(Math.round(c.precioUnit*(100-descPct)/100))}</td>
-        <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700">${peso(Math.round(c.precioUnit*c.qty*(100-descPct)/100))}</td>
+        <td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:right">${peso(pu)}</td>
+        ${descPct>0?`<td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:right;color:#16a34a;font-weight:700">${peso(puDto)}</td>`:''}
+        <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700">${peso(puDto*c.qty)}</td>
       </tr>`;
     }
     const pr=c.p[mode]??c.p[c.pk]??0;
+    const prDto=Math.round(pr*(100-descPct)/100);
     const apPrint=c.apertura?` · Ap. ${c.apertura==='D'?'Derecha':'Izquierda'}`:'';
     const medPrint=c.medida?` · ${c.medida}cm`:'';
     return`<tr>
       <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0">${c.p.display_nombre||c.p.nombre||c.p.sku}${medPrint}${apPrint}</td>
       <td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:center">${c.p.color||'—'}</td>
       <td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:center">${c.qty}</td>
-      <td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:right">${peso(Math.round(pr*(100-descPct)/100))}</td>
-      <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700">${peso(Math.round(pr*c.qty*(100-descPct)/100))}</td>
+      <td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:right">${peso(pr)}</td>
+      ${descPct>0?`<td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:right;color:#16a34a;font-weight:700">${peso(prDto)}</td>`:''}
+      <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700">${peso(prDto*c.qty)}</td>
     </tr>`;
   }).join('');
 
@@ -1220,12 +1225,13 @@ function doPrint(){
         <th style="padding:10px 8px;text-align:center;font-size:10px;letter-spacing:1px">COLOR</th>
         <th style="padding:10px 8px;text-align:center;font-size:10px;letter-spacing:1px">CANT.</th>
         <th style="padding:10px 8px;text-align:right;font-size:10px;letter-spacing:1px">P. UNIT.</th>
+        ${descPct>0?`<th style="padding:10px 8px;text-align:right;font-size:10px;letter-spacing:1px;color:#4ade80">P. C/DTO.</th>`:''}
         <th style="padding:10px 12px;text-align:right;font-size:10px;letter-spacing:1px">P. TOTAL</th>
       </tr></thead>
       <tbody>${rows}</tbody>
       <tfoot>
         <tr style="background:#f1f5f9">
-          <td colspan="4" style="padding:12px 12px;text-align:right;border-top:2px solid #111;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase">${descPct>0?`TOTAL CON DESCUENTO ${descPct}%`:'TOTAL'}</td>
+          <td colspan="${descPct>0?5:4}" style="padding:12px 12px;text-align:right;border-top:2px solid #111;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase">${descPct>0?`TOTAL CON DESCUENTO ${descPct}%`:'TOTAL'}</td>
           <td style="padding:12px 12px;text-align:right;border-top:2px solid #111;font-size:17px;font-weight:900">${peso(tot)}</td>
         </tr>
       </tfoot>
@@ -1279,28 +1285,34 @@ function doPrintUnified(){
   const totEst=cartEst.reduce((s,c)=>{const pr=c.p[mode]??c.p[c.pk]??0;return s+pr*c.qty},0);
   const rowsEst=cartEst.map(c=>{
     const pr=c.p[mode]??c.p[c.pk]??0;
+    const prDto2=Math.round(pr*(100-descPct2)/100);
     const apPrint2=c.apertura?` · Ap. ${c.apertura==='D'?'Derecha':'Izquierda'}`:'';
     const medPrint2=c.medida?` · ${c.medida}cm`:'';
     return`<tr>
       <td style="padding:9px 12px;border-bottom:1px solid #e2e8f0">${c.p.display_nombre||c.p.nombre||c.p.sku}${medPrint2}${apPrint2}</td>
       <td style="padding:9px 8px;border-bottom:1px solid #e2e8f0;text-align:center">${c.p.color||'—'}</td>
       <td style="padding:9px 8px;border-bottom:1px solid #e2e8f0;text-align:center">${c.qty}</td>
-      <td style="padding:9px 8px;border-bottom:1px solid #e2e8f0;text-align:right">${peso(Math.round(pr*(100-descPct2)/100))}</td>
-      <td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700">${peso(Math.round(pr*c.qty*(100-descPct2)/100))}</td>
+      <td style="padding:9px 8px;border-bottom:1px solid #e2e8f0;text-align:right">${peso(pr)}</td>
+      ${descPct2>0?`<td style="padding:9px 8px;border-bottom:1px solid #e2e8f0;text-align:right;color:#16a34a;font-weight:700">${peso(prDto2)}</td>`:''}
+      <td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700">${peso(prDto2*c.qty)}</td>
     </tr>`;
   }).join('');
 
   // ── Aberturas a medida (desde carrito unificado) ──
   const totMed=cartMed.reduce((s,c)=>s+c.precioUnit*c.qty,0);
-  const rowsMed=cartMed.map(c=>`<tr>
+  const rowsMed=cartMed.map(c=>{
+    const puDto2=Math.round(c.precioUnit*(100-descPct2)/100);
+    return`<tr>
     <td style="padding:9px 12px;border-bottom:1px solid #e2e8f0">${c.label}</td>
     <td style="padding:9px 8px;border-bottom:1px solid #e2e8f0">${c.ancho}×${c.alto} mm</td>
     <td style="padding:9px 8px;border-bottom:1px solid #e2e8f0">${c.color}</td>
     <td style="padding:9px 8px;border-bottom:1px solid #e2e8f0">${c.vidrio||'—'}</td>
     <td style="padding:9px 8px;border-bottom:1px solid #e2e8f0;text-align:center">${c.qty}</td>
-    <td style="padding:9px 8px;border-bottom:1px solid #e2e8f0;text-align:right">${peso(Math.round(c.precioUnit*(100-descPct2)/100))}</td>
-    <td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700">${peso(Math.round(c.precioUnit*c.qty*(100-descPct2)/100))}</td>
-  </tr>`).join('');
+    <td style="padding:9px 8px;border-bottom:1px solid #e2e8f0;text-align:right">${peso(c.precioUnit)}</td>
+    ${descPct2>0?`<td style="padding:9px 8px;border-bottom:1px solid #e2e8f0;text-align:right;color:#16a34a;font-weight:700">${peso(puDto2)}</td>`:''}
+    <td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700">${peso(puDto2*c.qty)}</td>
+  </tr>`;
+  }).join('');
 
   const subtotGlobal=totEst+totMed;
   const descMonto2=Math.round(subtotGlobal*descPct2/100);
@@ -1321,6 +1333,7 @@ function doPrintUnified(){
           <th style="padding:9px 8px;text-align:center;font-size:10px;letter-spacing:1px">COLOR</th>
           <th style="padding:9px 8px;text-align:center;font-size:10px;letter-spacing:1px">CANT.</th>
           <th style="padding:9px 8px;text-align:right;font-size:10px;letter-spacing:1px">P. UNIT.</th>
+          ${descPct2>0?`<th style="padding:9px 8px;text-align:right;font-size:10px;letter-spacing:1px;color:#4ade80">P. C/DTO.</th>`:''}
           <th style="padding:9px 12px;text-align:right;font-size:10px;letter-spacing:1px">P. TOTAL</th>
         </tr></thead>
         <tbody>${rowsEst}</tbody>
@@ -1339,6 +1352,7 @@ function doPrintUnified(){
           <th style="padding:9px 8px;text-align:left;font-size:10px;letter-spacing:1px">VIDRIO</th>
           <th style="padding:9px 8px;text-align:center;font-size:10px;letter-spacing:1px">CANT.</th>
           <th style="padding:9px 8px;text-align:right;font-size:10px;letter-spacing:1px">P. UNIT.</th>
+          ${descPct2>0?`<th style="padding:9px 8px;text-align:right;font-size:10px;letter-spacing:1px;color:#4ade80">P. C/DTO.</th>`:''}
           <th style="padding:9px 12px;text-align:right;font-size:10px;letter-spacing:1px">P. TOTAL</th>
         </tr></thead>
         <tbody>${rowsMed}</tbody>
