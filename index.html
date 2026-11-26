@@ -1224,18 +1224,20 @@ function doPrint(){
       </tr></thead>
       <tbody>${rows}</tbody>
       <tfoot>
-        ${descPct>0?`<tr><td colspan="4" style="padding:8px 12px;text-align:right;font-size:10px;font-weight:600;color:#16a34a">DESCUENTO ${descPct}%</td><td style="padding:8px 12px;text-align:right;font-size:13px;font-weight:700;color:#16a34a">-${peso(descMonto)}</td></tr>`:''}
-        <tr style="background:#f1f5f9">
-          <td colspan="4" style="padding:12px 12px;text-align:right;border-top:2px solid #111;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase">TOTAL</td>
-          <td style="padding:12px 12px;text-align:right;border-top:2px solid #111;font-size:17px;font-weight:900">${peso(tot)}</td>
-        </tr>
+        ${descPct>0?`
+          <tr><td colspan="4" style="padding:6px 12px;text-align:right;font-size:10px;font-weight:600;color:#374151">SUBTOTAL</td><td style="padding:6px 12px;text-align:right;font-size:13px;font-weight:700;color:#374151">${peso(subtot)}</td></tr>
+          <tr><td colspan="4" style="padding:6px 12px;text-align:right;font-size:10px;font-weight:600;color:#16a34a">DESCUENTO ${descPct}%</td><td style="padding:6px 12px;text-align:right;font-size:13px;font-weight:700;color:#16a34a">-${peso(descMonto)}</td></tr>
+          <tr style="background:#f1f5f9"><td colspan="4" style="padding:12px 12px;text-align:right;border-top:2px solid #16a34a;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase">PRECIO CON DESCUENTO</td><td style="padding:12px 12px;text-align:right;border-top:2px solid #16a34a;font-size:17px;font-weight:900">${peso(tot)}</td></tr>
+        `:`
+          <tr style="background:#f1f5f9"><td colspan="4" style="padding:12px 12px;text-align:right;border-top:2px solid #111;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase">TOTAL</td><td style="padding:12px 12px;text-align:right;border-top:2px solid #111;font-size:17px;font-weight:900">${peso(tot)}</td></tr>
+        `}
       </tfoot>
     </table>
     <div style="background:#111;color:#fff;padding:18px 22px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
       <div>
         <div style="font-size:10px;letter-spacing:2px;opacity:.5;margin-bottom:4px;text-transform:uppercase">TOTAL — ${modeLabel}</div>
+        ${descPct>0?`<div style="font-size:11px;opacity:.7;margin-bottom:2px">Precio: ${peso(subtot)}</div><div style="font-size:11px;color:#4ade80;margin-bottom:6px">Descuento ${descPct}%: -${peso(descMonto)}</div><div style="font-size:9px;opacity:.5;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px">Precio con descuento</div>`:''}
         <div style="font-size:28px;font-weight:900;letter-spacing:-1px">${peso(tot)}</div>
-        ${descPct>0?`<div style="font-size:12px;opacity:.6;margin-top:2px">Descuento ${descPct}% aplicado (${peso(descMonto)})</div>`:''}
         ${cuotaStr}
       </div>
       <div style="text-align:right;font-size:11px;opacity:.5">ALUWAL · aluwalaberturas.com.ar</div>
@@ -1386,8 +1388,8 @@ function doPrintUnified(){
   <div style="background:#111;color:#fff;padding:16px 22px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
     <div>
       <div style="font-size:10px;letter-spacing:2px;opacity:.5;margin-bottom:4px;text-transform:uppercase">TOTAL GENERAL — ${modeLabel}</div>
+      ${descPct2>0?`<div style="font-size:11px;opacity:.7;margin-bottom:2px">Precio: ${peso(subtotGlobal)}</div><div style="font-size:11px;color:#4ade80;margin-bottom:6px">Descuento ${descPct2}%: -${peso(descMonto2)}</div><div style="font-size:9px;opacity:.5;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px">Precio con descuento</div>`:''}
       <div style="font-size:28px;font-weight:900;letter-spacing:-1px">${peso(totGlobal)}</div>
-      ${descPct2>0?`<div style="font-size:12px;opacity:.6;margin-top:2px">Descuento ${descPct2}% aplicado (${peso(descMonto2)})</div>`:''}
       ${cuotaStr2}
     </div>
     <div style="font-size:11px;opacity:.4;letter-spacing:1px">ALUWAL · aluwalaberturas.com.ar</div>
